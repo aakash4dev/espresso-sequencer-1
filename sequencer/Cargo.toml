@@ -50,12 +50,12 @@ tokio-postgres = { version = "0.7", default-features = false, features = [ # dis
 
 hotshot = { workspace = true }
 hotshot-orchestrator = { workspace = true }
+hotshot-query-service = { workspace = true }
 hotshot-stake-table = { workspace = true }
+hotshot-state-prover = { path = "../hotshot-state-prover" }
 hotshot-task = { workspace = true }
 hotshot-types = { workspace = true }
 hotshot-web-server = { workspace = true }
-hotshot-query-service = { workspace = true }
-hotshot-state-prover = { path = "../hotshot-state-prover" }
 
 jf-primitives = { workspace = true }
 jf-utils = { workspace = true } # TODO temporary: used only for test_rng()
