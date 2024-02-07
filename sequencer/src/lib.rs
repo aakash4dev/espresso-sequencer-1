@@ -41,6 +41,7 @@ use hotshot_types::{
         metrics::Metrics,
         network::CommunicationChannel,
         node_implementation::{ChannelMaps, NodeType},
+        states::InstanceState,
     },
     HotShotConfig, ValidatorConfig,
 };
@@ -65,7 +66,7 @@ use jf_primitives::merkle_tree::{
 };
 pub use l1_client::L1BlockInfo;
 pub use options::Options;
-pub use state::State;
+pub use state::ValidatedState;
 pub use transaction::Transaction;
 pub use vm::{Vm, VmId, VmTransaction};
 
@@ -192,6 +193,10 @@ impl<N: network::Type> NodeImplementation<SeqTypes> for Node<N> {
     }
 }
 
+#[derive(Clone, Debug)]
+pub struct NodeState {}
+impl InstanceState for NodeState {}
+
 impl NodeType for SeqTypes {
     type Time = ViewNumber;
     type BlockHeader = Header;
@@ -199,7 +204,8 @@ impl NodeType for SeqTypes {
     type SignatureKey = PubKey;
     type Transaction = Transaction;
     type ElectionConfigType = ElectionConfig;
-    type StateType = State;
+    type InstanceState = NodeState;
+    type ValidatedState = ValidatedState;
     type Membership = GeneralStaticCommittee<Self, PubKey>;
 }
 
