@@ -1,6 +1,6 @@
 use crate::{
     block::{BlockMerkleTree, FeeAccount, FeeAmount, FeeMerkleTree},
-    Header, Payload,
+    Header, NodeState, Payload,
 };
 use commit::{Commitment, Committable};
 use hotshot::traits::ValidatedState as HotShotState;
@@ -93,15 +93,9 @@ impl ValidatedState {
     }
 }
 
-/// Instance-level state implementation for testing purposes.
-#[derive(Clone, Debug)]
-pub struct Instance {}
-
-impl InstanceState for Instance {}
-
 impl HotShotState for ValidatedState {
     type Error = BlockError;
-    type Instance = Instance;
+    type Instance = NodeState;
     type BlockHeader = Header;
     type BlockPayload = Payload;
 
