@@ -380,7 +380,7 @@ pub mod testing {
         BlockPayload,
     };
     use hotshot::types::EventType::Decide;
-    use hotshot_testing::state_types::TestInstanceState;
+    
     use hotshot_types::{
         traits::{block_contents::BlockHeader, metrics::NoMetrics},
         ExecutionType, ValidatorConfig,

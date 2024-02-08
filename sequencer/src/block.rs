@@ -308,10 +308,10 @@ impl BlockHeader for Header {
 
     fn new(
         parent_state: &Self::State,
-        instance_state: &<Self::State as HotShotState>::Instance,
+        _instance_state: &<Self::State as HotShotState>::Instance,
         parent_header: &Self,
         payload_commitment: VidCommitment,
-        metadata: <Self::Payload as BlockPayload>::Metadata,
+        _metadata: <Self::Payload as BlockPayload>::Metadata,
     ) -> Self {
         let ValidatedState {
             mut block_merkle_tree,
@@ -367,7 +367,7 @@ impl BlockHeader for Header {
     }
 
     fn genesis(
-        instance_state: &<Self::State as HotShotState>::Instance,
+        _instance_state: &<Self::State as HotShotState>::Instance,
     ) -> (
         Self,
         Self::Payload,
@@ -511,7 +511,7 @@ impl BlockPayload for Payload {
             .collect()
     }
     /// Generate commitment that builders use to sign block options.
-    fn builder_commitment(&self, metadata: &Self::Metadata) -> BuilderCommitment {
+    fn builder_commitment(&self, _metadata: &Self::Metadata) -> BuilderCommitment {
         unimplemented!("TODO builder_commitment");
     }
 }

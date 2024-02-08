@@ -252,7 +252,7 @@ impl BlockPayload for Payload {
     }
 
     /// Generate commitment that builders use to sign block options.
-    fn builder_commitment(&self, metadata: &Self::Metadata) -> BuilderCommitment {
+    fn builder_commitment(&self, _metadata: &Self::Metadata) -> BuilderCommitment {
         unimplemented!("TODO builder_commitment");
     }
 }

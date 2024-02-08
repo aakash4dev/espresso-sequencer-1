@@ -112,7 +112,7 @@ impl HotShotState for ValidatedState {
     /// proposal descends from parent. Returns updated `ValidatedState`.
     fn validate_and_apply_header(
         &self,
-        instance: &Self::Instance,
+        _instance: &Self::Instance,
         parent_header: &Self::BlockHeader,
         proposed_header: &Self::BlockHeader,
     ) -> Result<Self, Self::Error> {
@@ -128,7 +128,7 @@ impl HotShotState for ValidatedState {
     /// Construct the state with the given block header.
     ///
     /// This can also be used to rebuild the state for catchup.
-    fn from_header(block_header: &Self::BlockHeader) -> Self {
+    fn from_header(_block_header: &Self::BlockHeader) -> Self {
         unimplemented!("TODO");
     }
     /// Construct a genesis validated state.
