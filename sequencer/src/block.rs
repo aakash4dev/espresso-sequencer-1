@@ -13,7 +13,11 @@ use ethers::{abi::Address, types::U256};
 use hotshot_query_service::availability::QueryablePayload;
 use hotshot_types::{
     data::VidCommitment,
-    traits::block_contents::{vid_commitment, BlockHeader, BlockPayload},
+    traits::{
+        block_contents::{vid_commitment, BlockHeader, BlockPayload},
+        ValidatedState as HotShotState,
+    },
+    utils::BuilderCommitment,
 };
 use jf_primitives::merkle_tree::{namespaced_merkle_tree::NamespacedMerkleTreeScheme, prelude::*};
 use lazy_static::lazy_static;
@@ -184,7 +188,6 @@ pub struct Header {
     pub l1_finalized: Option<L1BlockInfo>,
 
     pub payload_commitment: VidCommitment,
-    pub transactions_root: NMTRoot,
     /// Root Commitment of Block Merkle Tree
     pub block_merkle_tree_root: BlockMerkleCommitment,
     /// Root Commitment of `FeeMerkleTree`
@@ -208,7 +211,6 @@ impl Committable for Header {
             .optional("l1_finalized", &self.l1_finalized)
             .constant_str("payload_commitment")
             .fixed_size_bytes(self.payload_commitment.as_ref().as_ref())
-            .field("transactions_root", self.transactions_root.commit())
             .var_size_field("block_merkle_tree_root", &bmt_bytes)
             .var_size_field("fee_merkle_tree_root", &fmt_bytes)
             .finalize()
@@ -239,7 +241,6 @@ impl Header {
     #[allow(clippy::too_many_arguments)]
     fn from_info(
         payload_commitment: VidCommitment,
-        transactions_root: NMTRoot,
         parent: &Self,
         mut l1: L1Snapshot,
         mut timestamp: u64,
@@ -295,7 +296,6 @@ impl Header {
             l1_head: l1.head,
             l1_finalized: l1.finalized,
             payload_commitment,
-            transactions_root,
             fee_merkle_tree_root,
             block_merkle_tree_root,
         }
@@ -307,22 +307,23 @@ impl BlockHeader for Header {
     type State = ValidatedState;
 
     fn new(
+        parent_state: &Self::State,
+        instance_state: &<Self::State as HotShotState>::Instance,
+        parent_header: &Self,
         payload_commitment: VidCommitment,
-        transactions_root: NMTRoot,
-        parent: &Self,
-        parent_state: Self::State,
+        metadata: <Self::Payload as BlockPayload>::Metadata,
     ) -> Self {
         let ValidatedState {
             mut block_merkle_tree,
             mut fee_merkle_tree,
             ..
-        } = parent_state;
-        block_merkle_tree.push(parent.commit()).unwrap();
+        } = parent_state.clone();
+        block_merkle_tree.push(parent_header.commit()).unwrap();
 
         let block_merkle_tree_root = block_merkle_tree.commitment();
 
         // fetch receipts from the l1
-        let receipts = fetch_fee_receipts(parent);
+        let receipts = fetch_fee_receipts(parent_header);
 
         for FeeReceipt { recipient, amount } in receipts {
             // Get the balance in order to add amount, ignoring the proof.
@@ -357,8 +358,7 @@ impl BlockHeader for Header {
 
         Self::from_info(
             payload_commitment,
-            transactions_root,
-            parent,
+            parent_header,
             l1,
             OffsetDateTime::now_utc().unix_timestamp() as u64,
             fee_merkle_tree_root,
@@ -366,7 +366,9 @@ impl BlockHeader for Header {
         )
     }
 
-    fn genesis() -> (
+    fn genesis(
+        instance_state: &<Self::State as HotShotState>::Instance,
+    ) -> (
         Self,
         Self::Payload,
         <Self::Payload as BlockPayload>::Metadata,
@@ -388,7 +390,6 @@ impl BlockHeader for Header {
             l1_head: 0,
             l1_finalized: None,
             payload_commitment,
-            transactions_root,
             block_merkle_tree_root,
             fee_merkle_tree_root,
         };
@@ -403,8 +404,8 @@ impl BlockHeader for Header {
         self.payload_commitment
     }
 
-    fn metadata(&self) -> &NMTRoot {
-        &self.transactions_root
+    fn metadata(&self) -> &<Self::Payload as BlockPayload>::Metadata {
+        unimplemented!("TODO");
     }
 }
 
@@ -433,7 +434,7 @@ mod nmt_serializer {
         use serde::de;
 
         let leaves = <Vec<Transaction>>::deserialize(deserializer)?;
-        let nmt = TransactionNMT::from_elems(MAX_NMT_DEPTH, leaves)
+        let nmt = TransactionNMT::from_elems(Some(MAX_NMT_DEPTH), leaves)
             .map_err(|_| de::Error::custom("Failed to build NMT from serialized leaves"))?;
         Ok(nmt)
     }
@@ -475,7 +476,8 @@ impl BlockPayload for Payload {
     ) -> Result<(Self, Self::Metadata), Self::Error> {
         let mut transactions = transactions.into_iter().collect::<Vec<_>>();
         transactions.sort_by_key(|tx| tx.vm());
-        let transaction_nmt = TransactionNMT::from_elems(MAX_NMT_DEPTH, transactions).unwrap();
+        let transaction_nmt =
+            TransactionNMT::from_elems(Some(MAX_NMT_DEPTH), transactions).unwrap();
         let root = NMTRoot {
             root: transaction_nmt.commitment().digest(),
         };
@@ -507,6 +509,10 @@ impl BlockPayload for Payload {
         self.enumerate(metadata)
             .map(|(_, tx)| tx.commit())
             .collect()
+    }
+    /// Generate commitment that builders use to sign block options.
+    fn builder_commitment(&self, metadata: &Self::Metadata) -> BuilderCommitment {
+        unimplemented!("TODO builder_commitment");
     }
 }
 

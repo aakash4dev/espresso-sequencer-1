@@ -9,8 +9,8 @@ pub mod state_signature;
 use context::SequencerContext;
 // Should move `STAKE_TABLE_CAPACITY` in the sequencer repo when we have variate stake table support
 use hotshot_stake_table::config::STAKE_TABLE_CAPACITY;
-use hotshot_testing::state_types::TestInstanceState;
 use hotshot_types::light_client::StateKeyPair;
+use state::Instance;
 use state_signature::static_stake_table_commitment;
 use url::Url;
 mod l1_client;
@@ -197,7 +197,7 @@ impl NodeType for SeqTypes {
     type SignatureKey = PubKey;
     type Transaction = Transaction;
     type ElectionConfigType = ElectionConfig;
-    type InstanceState = NodeState;
+    type InstanceState = Instance;
     type ValidatedState = ValidatedState;
     type Membership = GeneralStaticCommittee<Self, PubKey>;
 }
@@ -235,6 +235,7 @@ async fn init_hotshot<N: network::Type>(
     networks: Networks<SeqTypes, Node<N>>,
     config: HotShotConfig<PubKey, ElectionConfig>,
     metrics: &dyn Metrics,
+    instance_state: &Instance,
 ) -> SystemContextHandle<SeqTypes, Node<N>> {
     let membership = GeneralStaticCommittee::new(&nodes_pub_keys, known_nodes_with_stake.clone());
     let memberships = Memberships {
@@ -252,7 +253,7 @@ async fn init_hotshot<N: network::Type>(
         Storage::empty(),
         memberships,
         networks,
-        HotShotInitializer::from_genesis(&TestInstanceState {}).unwrap(),
+        HotShotInitializer::from_genesis(instance_state).unwrap(),
         ConsensusMetricsValue::new(metrics),
     )
     .await
@@ -339,6 +340,7 @@ pub async fn init_node(
     // crash horribly just because we're not using the P2P network yet.
     let _ = NetworkingMetricsValue::new(metrics);
 
+    let instance_state = &Instance {};
     let hotshot = init_hotshot(
         pub_keys.clone(),
         known_nodes_with_stake.clone(),
@@ -347,6 +349,7 @@ pub async fn init_node(
         networks,
         config.config,
         metrics,
+        instance_state,
     )
     .await;
     let mut ctx = SequencerContext::new(
@@ -377,6 +380,7 @@ pub mod testing {
         BlockPayload,
     };
     use hotshot::types::EventType::Decide;
+    use hotshot_testing::state_types::TestInstanceState;
     use hotshot_types::{
         traits::{block_contents::BlockHeader, metrics::NoMetrics},
         ExecutionType, ValidatorConfig,
@@ -453,7 +457,7 @@ pub mod testing {
                 quorum_network: MemoryCommChannel::new(network),
                 _pd: Default::default(),
             };
-
+            let instance_state = &Instance {};
             let handle = init_hotshot(
                 pub_keys.clone(),
                 known_nodes_with_stake.clone(),
@@ -462,6 +466,7 @@ pub mod testing {
                 networks,
                 config,
                 metrics,
+                instance_state,
             )
             .await;
 
