@@ -7,7 +7,6 @@ use hotshot::traits::ValidatedState as HotShotState;
 use hotshot_types::traits::block_contents::BlockHeader;
 use hotshot_types::{
     data::{BlockError, ViewNumber},
-    traits::states::InstanceState,
 };
 use jf_primitives::merkle_tree::{AppendableMerkleTreeScheme, MerkleTreeScheme};
 use serde::{Deserialize, Serialize};
