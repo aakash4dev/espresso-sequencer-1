@@ -9,6 +9,7 @@ pub mod state_signature;
 use context::SequencerContext;
 // Should move `STAKE_TABLE_CAPACITY` in the sequencer repo when we have variate stake table support
 use hotshot_stake_table::config::STAKE_TABLE_CAPACITY;
+use hotshot_testing::state_types::TestInstanceState;
 use hotshot_types::light_client::StateKeyPair;
 use state_signature::static_stake_table_commitment;
 use url::Url;
@@ -38,9 +39,7 @@ use hotshot_types::{
     data::ViewNumber,
     signature_key::BLSPubKey,
     traits::{
-        metrics::Metrics,
-        network::CommunicationChannel,
-        node_implementation::{ChannelMaps, NodeType},
+        metrics::Metrics, network::CommunicationChannel, node_implementation::NodeType,
         states::InstanceState,
     },
     HotShotConfig, ValidatorConfig,
@@ -185,12 +184,6 @@ impl<N: network::Type> NodeImplementation<SeqTypes> for Node<N> {
     type Storage = Storage;
     type QuorumNetwork = N::QuorumChannel;
     type CommitteeNetwork = N::DAChannel;
-
-    fn new_channel_maps(
-        start_view: ViewNumber,
-    ) -> (ChannelMaps<SeqTypes>, Option<ChannelMaps<SeqTypes>>) {
-        (ChannelMaps::new(start_view), None)
-    }
 }
 
 #[derive(Clone, Debug)]
@@ -259,7 +252,7 @@ async fn init_hotshot<N: network::Type>(
         Storage::empty(),
         memberships,
         networks,
-        HotShotInitializer::from_genesis().unwrap(),
+        HotShotInitializer::from_genesis(&TestInstanceState {}).unwrap(),
         ConsensusMetricsValue::new(metrics),
     )
     .await
