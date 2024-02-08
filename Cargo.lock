@@ -2232,7 +2232,7 @@ dependencies = [
  "hotshot-contract-adapter",
  "hotshot-stake-table",
  "hotshot-state-prover",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
+ "hotshot-types",
  "itertools 0.12.1",
  "jf-plonk",
  "jf-primitives",
@@ -3520,44 +3520,6 @@ dependencies = [
 [[package]]
 name = "hotshot"
 version = "0.3.3"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "async-compatibility-layer",
- "async-lock 2.8.0",
- "async-std",
- "async-trait",
- "bimap",
- "bincode",
- "commit",
- "custom_debug 0.5.1",
- "dashmap",
- "derive_more",
- "either",
- "embed-doc-image",
- "futures",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-orchestrator 0.1.1 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-task 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-task-impls 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-web-server 0.1.1 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "libp2p-identity",
- "libp2p-networking 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "lru",
- "portpicker",
- "rand 0.8.5",
- "serde",
- "snafu",
- "surf-disco",
- "time 0.3.34",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "hotshot"
-version = "0.3.3"
 source = "git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a#3f4f488a40d68998045e32756eff58518c478369"
 dependencies = [
  "async-compatibility-layer",
@@ -3573,15 +3535,15 @@ dependencies = [
  "either",
  "embed-doc-image",
  "futures",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-orchestrator 0.1.1 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-task 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-task-impls 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-web-server 0.1.1 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "hotshot-constants",
+ "hotshot-orchestrator",
+ "hotshot-task",
+ "hotshot-task-impls",
+ "hotshot-types",
+ "hotshot-utils",
+ "hotshot-web-server",
  "libp2p-identity",
- "libp2p-networking 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "libp2p-networking",
  "lru",
  "portpicker",
  "rand 0.8.5",
@@ -3591,14 +3553,6 @@ dependencies = [
  "time 0.3.34",
  "tokio",
  "tracing",
-]
-
-[[package]]
-name = "hotshot-constants"
-version = "0.3.3"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "serde",
 ]
 
 [[package]]
@@ -3626,36 +3580,12 @@ dependencies = [
  "diff-test-bn254",
  "ethers",
  "hotshot-stake-table",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
+ "hotshot-types",
  "jf-plonk",
  "jf-primitives",
  "jf-utils",
  "num-bigint",
  "num-traits",
-]
-
-[[package]]
-name = "hotshot-orchestrator"
-version = "0.1.1"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "async-compatibility-layer",
- "async-lock 2.8.0",
- "async-std",
- "blake3",
- "clap",
- "futures",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "libp2p",
- "serde",
- "serde-inline-default",
- "serde_json",
- "surf-disco",
- "thiserror",
- "tide-disco",
- "tokio",
- "toml 0.8.10",
- "tracing",
 ]
 
 [[package]]
@@ -3669,7 +3599,7 @@ dependencies = [
  "blake3",
  "clap",
  "futures",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "hotshot-types",
  "libp2p",
  "serde",
  "serde-inline-default",
@@ -3685,7 +3615,7 @@ dependencies = [
 [[package]]
 name = "hotshot-query-service"
 version = "0.0.7"
-source = "git+https://github.com/EspressoSystems/hotshot-query-service?branch=update-hotshot-dependency#26815ffdcb480ad9d1870c2ef82178b838945a46"
+source = "git+https://github.com/EspressoSystems/hotshot-query-service?rev=b7eb7e5#b7eb7e5e09d5dfc2b44ebe35da234cb250196747"
 dependencies = [
  "anyhow",
  "async-compatibility-layer",
@@ -3702,10 +3632,10 @@ dependencies = [
  "either",
  "espresso-macros",
  "futures",
- "hotshot 0.3.3 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-testing 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "hotshot",
+ "hotshot-testing",
+ "hotshot-types",
+ "hotshot-utils",
  "include_dir",
  "itertools 0.12.1",
  "native-tls",
@@ -3732,7 +3662,7 @@ dependencies = [
 [[package]]
 name = "hotshot-stake-table"
 version = "0.3.3"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
+source = "git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a#3f4f488a40d68998045e32756eff58518c478369"
 dependencies = [
  "ark-bn254",
  "ark-ed-on-bn254",
@@ -3741,7 +3671,7 @@ dependencies = [
  "ark-std 0.4.0",
  "digest 0.10.7",
  "ethereum-types",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
+ "hotshot-types",
  "jf-primitives",
  "jf-utils",
  "serde",
@@ -3772,7 +3702,7 @@ dependencies = [
  "ethers",
  "hotshot-contract-adapter",
  "hotshot-stake-table",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
+ "hotshot-types",
  "jf-plonk",
  "jf-primitives",
  "jf-relation",
@@ -3792,25 +3722,6 @@ dependencies = [
 [[package]]
 name = "hotshot-task"
 version = "0.1.0"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "async-compatibility-layer",
- "async-lock 2.8.0",
- "async-std",
- "async-trait",
- "atomic_enum",
- "either",
- "futures",
- "pin-project",
- "serde",
- "snafu",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "hotshot-task"
-version = "0.1.0"
 source = "git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a#3f4f488a40d68998045e32756eff58518c478369"
 dependencies = [
  "async-compatibility-layer",
@@ -3830,31 +3741,6 @@ dependencies = [
 [[package]]
 name = "hotshot-task-impls"
 version = "0.1.0"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "async-compatibility-layer",
- "async-lock 2.8.0",
- "async-std",
- "async-trait",
- "bincode",
- "bitvec",
- "commit",
- "either",
- "futures",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-task 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "sha2 0.10.8",
- "snafu",
- "time 0.3.34",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "hotshot-task-impls"
-version = "0.1.0"
 source = "git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a#3f4f488a40d68998045e32756eff58518c478369"
 dependencies = [
  "async-compatibility-layer",
@@ -3866,43 +3752,13 @@ dependencies = [
  "commit",
  "either",
  "futures",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-task 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "hotshot-constants",
+ "hotshot-task",
+ "hotshot-types",
+ "hotshot-utils",
  "sha2 0.10.8",
  "snafu",
  "time 0.3.34",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "hotshot-testing"
-version = "0.1.0"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "async-compatibility-layer",
- "async-lock 2.8.0",
- "async-std",
- "bincode",
- "bitvec",
- "commit",
- "either",
- "ethereum-types",
- "futures",
- "hotshot 0.3.3 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-orchestrator 0.1.1 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-task 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-task-impls 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "rand 0.8.5",
- "serde",
- "sha2 0.10.8",
- "sha3",
- "snafu",
  "tokio",
  "tracing",
 ]
@@ -3921,13 +3777,13 @@ dependencies = [
  "either",
  "ethereum-types",
  "futures",
- "hotshot 0.3.3 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-orchestrator 0.1.1 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-task 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-task-impls 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "hotshot",
+ "hotshot-constants",
+ "hotshot-orchestrator",
+ "hotshot-task",
+ "hotshot-task-impls",
+ "hotshot-types",
+ "hotshot-utils",
  "rand 0.8.5",
  "serde",
  "sha2 0.10.8",
@@ -3935,52 +3791,6 @@ dependencies = [
  "snafu",
  "tokio",
  "tracing",
-]
-
-[[package]]
-name = "hotshot-types"
-version = "0.1.0"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "ark-bls12-381",
- "ark-ed-on-bn254",
- "ark-ff",
- "ark-serialize 0.4.2",
- "ark-std 0.4.0",
- "async-compatibility-layer",
- "async-lock 2.8.0",
- "async-std",
- "async-trait",
- "bincode",
- "bitvec",
- "blake3",
- "commit",
- "custom_debug 0.5.1",
- "derivative",
- "digest 0.10.7",
- "displaydoc",
- "dyn-clone 1.0.16 (git+https://github.com/dtolnay/dyn-clone?tag=1.0.16)",
- "either",
- "espresso-systems-common 0.4.1",
- "ethereum-types",
- "generic-array",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-task 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "jf-plonk",
- "jf-primitives",
- "jf-utils",
- "libp2p-networking 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "rand 0.8.5",
- "rand_chacha 0.3.1",
- "serde",
- "sha2 0.10.8",
- "snafu",
- "tagged-base64",
- "time 0.3.34",
- "tokio",
- "tracing",
- "typenum",
 ]
 
 [[package]]
@@ -4010,13 +3820,13 @@ dependencies = [
  "espresso-systems-common 0.4.1",
  "ethereum-types",
  "generic-array",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-task 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "hotshot-constants",
+ "hotshot-task",
+ "hotshot-utils",
  "jf-plonk",
  "jf-primitives",
  "jf-utils",
- "libp2p-networking 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "libp2p-networking",
  "rand 0.8.5",
  "rand_chacha 0.3.1",
  "serde",
@@ -4032,37 +3842,10 @@ dependencies = [
 [[package]]
 name = "hotshot-utils"
 version = "0.1.0"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "bincode",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
-]
-
-[[package]]
-name = "hotshot-utils"
-version = "0.1.0"
 source = "git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a#3f4f488a40d68998045e32756eff58518c478369"
 dependencies = [
  "bincode",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
-]
-
-[[package]]
-name = "hotshot-web-server"
-version = "0.1.1"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "async-compatibility-layer",
- "async-lock 2.8.0",
- "async-std",
- "clap",
- "futures",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "rand 0.8.5",
- "tide-disco",
- "tokio",
- "toml 0.8.10",
- "tracing",
+ "hotshot-constants",
 ]
 
 [[package]]
@@ -4075,7 +3858,7 @@ dependencies = [
  "async-std",
  "clap",
  "futures",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "hotshot-types",
  "rand 0.8.5",
  "tide-disco",
  "tokio",
@@ -5117,37 +4900,6 @@ dependencies = [
 [[package]]
 name = "libp2p-networking"
 version = "0.1.0"
-source = "git+https://github.com/EspressoSystems/hotshot?branch=main#3f4f488a40d68998045e32756eff58518c478369"
-dependencies = [
- "async-compatibility-layer",
- "async-lock 2.8.0",
- "async-std",
- "async-trait",
- "bincode",
- "blake3",
- "custom_debug 0.5.1",
- "dashmap",
- "derive_builder",
- "either",
- "futures",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "libp2p",
- "libp2p-identity",
- "libp2p-swarm-derive",
- "rand 0.8.5",
- "serde",
- "serde_json",
- "snafu",
- "tokio",
- "tokio-stream",
- "tracing",
- "void",
-]
-
-[[package]]
-name = "libp2p-networking"
-version = "0.1.0"
 source = "git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a#3f4f488a40d68998045e32756eff58518c478369"
 dependencies = [
  "async-compatibility-layer",
@@ -5161,8 +4913,8 @@ dependencies = [
  "derive_builder",
  "either",
  "futures",
- "hotshot-constants 0.3.3 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
- "hotshot-utils 0.1.0 (git+https://github.com/EspressoSystems/hotshot?rev=3f4f488a)",
+ "hotshot-constants",
+ "hotshot-utils",
  "libp2p",
  "libp2p-identity",
  "libp2p-swarm-derive",
@@ -7673,15 +7425,15 @@ dependencies = [
  "ethers",
  "ethers-contract-derive",
  "futures",
- "hotshot 0.3.3 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-orchestrator 0.1.1 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
+ "hotshot",
+ "hotshot-orchestrator",
  "hotshot-query-service",
  "hotshot-stake-table",
  "hotshot-state-prover",
- "hotshot-task 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-testing 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-types 0.1.0 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
- "hotshot-web-server 0.1.1 (git+https://github.com/EspressoSystems/hotshot?branch=main)",
+ "hotshot-task",
+ "hotshot-testing",
+ "hotshot-types",
+ "hotshot-web-server",
  "include_dir",
  "itertools 0.12.1",
  "jf-primitives",

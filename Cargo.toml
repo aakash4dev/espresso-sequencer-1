@@ -45,7 +45,7 @@ hotshot-types = { git = "https://github.com/EspressoSystems/hotshot", rev = "3f4
 hotshot-web-server = { git = "https://github.com/EspressoSystems/hotshot", rev = "3f4f488a" }
 hotshot-testing = { git = "https://github.com/EspressoSystems/hotshot", rev = "3f4f488a" }
 
-hotshot-query-service = { git = "https://github.com/EspressoSystems/hotshot-query-service", branch = "update-hotshot-dependency" }
+hotshot-query-service = { git = "https://github.com/EspressoSystems/hotshot-query-service", rev = "b7eb7e5" }
 jf-plonk = { git = "https://github.com/EspressoSystems/jellyfish", features = [
   "test-apis",
   "test-srs",
