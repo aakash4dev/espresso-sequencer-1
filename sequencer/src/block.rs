@@ -188,6 +188,7 @@ pub struct Header {
     pub l1_finalized: Option<L1BlockInfo>,
 
     pub payload_commitment: VidCommitment,
+    pub transactions_root: NMTRoot,
     /// Root Commitment of Block Merkle Tree
     pub block_merkle_tree_root: BlockMerkleCommitment,
     /// Root Commitment of `FeeMerkleTree`
@@ -211,6 +212,7 @@ impl Committable for Header {
             .optional("l1_finalized", &self.l1_finalized)
             .constant_str("payload_commitment")
             .fixed_size_bytes(self.payload_commitment.as_ref().as_ref())
+            .field("transactions_root", self.transactions_root.commit())
             .var_size_field("block_merkle_tree_root", &bmt_bytes)
             .var_size_field("fee_merkle_tree_root", &fmt_bytes)
             .finalize()
@@ -241,6 +243,7 @@ impl Header {
     #[allow(clippy::too_many_arguments)]
     fn from_info(
         payload_commitment: VidCommitment,
+        transactions_root: NMTRoot,
         parent: &Self,
         mut l1: L1Snapshot,
         mut timestamp: u64,
@@ -296,6 +299,7 @@ impl Header {
             l1_head: l1.head,
             l1_finalized: l1.finalized,
             payload_commitment,
+            transactions_root,
             fee_merkle_tree_root,
             block_merkle_tree_root,
         }
@@ -311,7 +315,7 @@ impl BlockHeader for Header {
         _instance_state: &<Self::State as HotShotState>::Instance,
         parent_header: &Self,
         payload_commitment: VidCommitment,
-        _metadata: <Self::Payload as BlockPayload>::Metadata,
+        metadata: <Self::Payload as BlockPayload>::Metadata,
     ) -> Self {
         let ValidatedState {
             mut block_merkle_tree,
@@ -358,6 +362,7 @@ impl BlockHeader for Header {
 
         Self::from_info(
             payload_commitment,
+            metadata,
             parent_header,
             l1,
             OffsetDateTime::now_utc().unix_timestamp() as u64,
@@ -390,6 +395,7 @@ impl BlockHeader for Header {
             l1_head: 0,
             l1_finalized: None,
             payload_commitment,
+            transactions_root,
             block_merkle_tree_root,
             fee_merkle_tree_root,
         };
@@ -404,8 +410,8 @@ impl BlockHeader for Header {
         self.payload_commitment
     }
 
-    fn metadata(&self) -> &<Self::Payload as BlockPayload>::Metadata {
-        unimplemented!("TODO");
+    fn metadata(&self) -> &NMTRoot {
+        &self.transactions_root
     }
 }
 
@@ -683,7 +689,7 @@ mod reference {
 
 #[cfg(test)]
 mod test_headers {
-    use crate::state::Instance;
+    use crate::NodeState;
 
     use super::*;
     use async_compatibility_layer::logging::{setup_backtrace, setup_logging};
@@ -717,7 +723,8 @@ mod test_headers {
             assert!(self.expected_l1_head >= self.parent_l1_head);
             assert!(self.expected_l1_finalized >= self.parent_l1_finalized);
 
-            let genesis = Header::genesis(&Instance {}).0;
+            let state = NodeState {};
+            let (mut genesis, _, metadata) = Header::genesis(&state);
 
             let mut parent = genesis.clone();
             parent.timestamp = self.parent_timestamp;
@@ -739,6 +746,7 @@ mod test_headers {
 
             let header = Header::from_info(
                 genesis.payload_commitment,
+                metadata,
                 &parent,
                 L1Snapshot {
                     head: self.l1_head,
@@ -752,12 +760,12 @@ mod test_headers {
             assert_eq!(header.timestamp, self.expected_timestamp);
             assert_eq!(header.l1_head, self.expected_l1_head);
             assert_eq!(header.l1_finalized, self.expected_l1_finalized);
-            // TODO do we need this test?
-            // how do access the state now?
-            // assert_eq!(
-            //     header.validated_state.block_merkle_tree,
-            //     BlockMerkleTree::from_elems(32, Vec::<Commitment<Header>>::new()).unwrap()
-            // );
+
+            let validated_state = ValidatedState::from_header(&header);
+            assert_eq!(
+                validated_state.block_merkle_tree,
+                BlockMerkleTree::from_elems(Some(32), Vec::<Commitment<Header>>::new()).unwrap()
+            );
         }
     }
 
@@ -882,19 +890,22 @@ mod test_headers {
 
     #[test]
     fn test_validate_proposal_error_cases() {
-        let (mut header, ..) = Header::genesis(&Instance {});
-        let mut block_merkle_tree = header.validated_state.block_merkle_tree.clone();
+        let (mut header, ..) = Header::genesis(&NodeState {});
+        let mut validated_state = ValidatedState::from_header(&header);
+        let mut block_merkle_tree = validated_state.block_merkle_tree.clone();
 
         // Populate the tree with an initial `push`.
         block_merkle_tree.push(header.commit()).unwrap();
         let block_merkle_tree_root = block_merkle_tree.commitment();
-        header.validated_state.block_merkle_tree = block_merkle_tree.clone();
+        validated_state.block_merkle_tree = block_merkle_tree.clone();
         header.block_merkle_tree_root = block_merkle_tree_root;
         let parent = header.clone();
         let mut proposal = parent.clone();
 
         // Advance `proposal.height` to trigger validation error.
-        let result = _validate_proposal(&parent.clone(), &proposal).unwrap_err();
+        let result = validated_state
+            .validate_proposal(&parent.clone(), &proposal)
+            .unwrap_err();
         assert_eq!(
             format!("{}", result.root_cause()),
             "Invalid Height Error: 0, 0"
@@ -903,30 +914,46 @@ mod test_headers {
         // proposed `Header` root should include parent +
         // parent.commit
         proposal.height += 1;
-        let result = _validate_proposal(&parent.clone(), &proposal).unwrap_err();
+        let result = validated_state
+            .validate_proposal(&parent.clone(), &proposal)
+            .unwrap_err();
         // Fails b/c `proposal` has not advanced from `parent`
         assert!(format!("{}", result.root_cause()).contains("Invalid Root Error"));
     }
 
     #[test]
     fn test_validate_proposal_success() {
-        let (mut header, ..) = Header::genesis();
-        let mut block_merkle_tree = header.validated_state.block_merkle_tree.clone();
+        let state = NodeState {};
+        let (mut header, _, metadata) = Header::genesis(&state);
+        let mut parent_state = ValidatedState::from_header(&header);
+        let mut block_merkle_tree = parent_state.block_merkle_tree.clone();
 
         // Populate the tree with an initial `push`.
         block_merkle_tree.push(header.commit()).unwrap();
         let block_merkle_tree_root = block_merkle_tree.commitment();
-        header.validated_state.block_merkle_tree = block_merkle_tree.clone();
+        parent_state.block_merkle_tree = block_merkle_tree.clone();
         header.block_merkle_tree_root = block_merkle_tree_root;
 
         let parent = header.clone();
 
         // get a proposal from a parent
-        let proposal = Header::new(parent.payload_commitment, parent.transactions_root, &parent);
+        let proposal = Header::new(
+            &parent_state,
+            &state,
+            &parent,
+            parent.payload_commitment,
+            metadata,
+        );
 
-        let mut block_merkle_tree = proposal.validated_state.block_merkle_tree.clone();
+        let mut proposal_state = ValidatedState::from_header(&proposal);
+        let mut block_merkle_tree = proposal_state.block_merkle_tree.clone();
         block_merkle_tree.push(proposal.commit()).unwrap();
-        let result = _validate_proposal(&parent.clone(), &proposal.clone()).unwrap();
-        assert_eq!(result.commitment(), proposal.block_merkle_tree_root);
+        let result = proposal_state
+            .validate_proposal(&parent.clone(), &proposal.clone())
+            .unwrap();
+        assert_eq!(
+            result.block_merkle_tree.commitment(),
+            proposal.block_merkle_tree_root
+        );
     }
 }

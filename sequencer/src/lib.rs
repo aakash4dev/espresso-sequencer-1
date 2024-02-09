@@ -9,6 +9,10 @@ pub mod state_signature;
 use context::SequencerContext;
 // Should move `STAKE_TABLE_CAPACITY` in the sequencer repo when we have variate stake table support
 use hotshot_stake_table::config::STAKE_TABLE_CAPACITY;
+use hotshot_testing::{
+    block_types::{TestBlockHeader, TestBlockPayload, TestTransaction},
+    state_types::{TestInstanceState, TestTypes, TestValidatedState},
+};
 use hotshot_types::light_client::StateKeyPair;
 use state_signature::static_stake_table_commitment;
 use url::Url;
@@ -514,7 +518,8 @@ mod test {
     use futures::StreamExt;
     use hotshot::types::EventType::Decide;
     use hotshot_testing::{
-        overall_safety_task::OverallSafetyPropertiesDescription, test_builder::TestMetadata,
+        overall_safety_task::OverallSafetyPropertiesDescription, state_types::TestTypes,
+        test_builder::TestMetadata,
     };
     use hotshot_types::traits::block_contents::BlockHeader;
     use testing::{init_hotshot_handles, wait_for_decide_on_handle};

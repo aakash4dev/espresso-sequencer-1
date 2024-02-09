@@ -4,10 +4,8 @@ use crate::{
 };
 use commit::{Commitment, Committable};
 use hotshot::traits::ValidatedState as HotShotState;
+use hotshot_types::data::{BlockError, ViewNumber};
 use hotshot_types::traits::block_contents::BlockHeader;
-use hotshot_types::{
-    data::{BlockError, ViewNumber},
-};
 use jf_primitives::merkle_tree::{AppendableMerkleTreeScheme, MerkleTreeScheme};
 use serde::{Deserialize, Serialize};
 
@@ -37,7 +35,7 @@ impl Default for ValidatedState {
 }
 
 impl ValidatedState {
-    fn validate_proposal(&self, parent: &Header, proposal: &Header) -> anyhow::Result<Self> {
+    pub fn validate_proposal(&self, parent: &Header, proposal: &Header) -> anyhow::Result<Self> {
         // validate height
         anyhow::ensure!(
             proposal.height == parent.height + 1,
@@ -122,7 +120,7 @@ impl HotShotState for ValidatedState {
     ///
     /// This can also be used to rebuild the state for catchup.
     fn from_header(_block_header: &Self::BlockHeader) -> Self {
-        unimplemented!("TODO");
+        ValidatedState::default()
     }
     /// Construct a genesis validated state.
     #[must_use]
