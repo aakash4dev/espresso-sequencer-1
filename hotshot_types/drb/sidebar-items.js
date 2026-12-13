@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DIFFICULTY_LEVEL","DRB_CANCEL_BATCH","DRB_CHECKPOINT_INTERVAL","DRB_PROGRESS_LOAD_TIMEOUT","INITIAL_DRB_RESULT","INITIAL_DRB_SEED_INPUT"],"fn":["compute_drb_result","difficulty_level","drb_difficulty_selector","hash_batches"],"mod":["election"],"struct":["DrbInput","Heartbeat"],"type":["DrbDifficultySelectorFn","DrbResult","DrbSeedInput"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["app","run_standalone_service"],"mod":["api","service"],"struct":["MainState","Options"]};

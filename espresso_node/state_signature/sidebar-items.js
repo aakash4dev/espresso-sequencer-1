@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["SIGNATURE_STORAGE_CAPACITY"],"fn":["should_vote","voting_stake_table"],"mod":["relay_server"],"struct":["DecidedLeaf","StateSignatureMemStorage","StateSigner"]};

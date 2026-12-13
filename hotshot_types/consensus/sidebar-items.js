@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["resolve_participation_stake_table","track_decided_qc_participation"],"struct":["ConsensusMetricsValue","ParticipationTracker","PayloadWithMetadata","ValidatorParticipation","VoteParticipation"],"type":["CommitmentMap","ValidatorParticipationMap","VidShares","VoteParticipationMap"]};

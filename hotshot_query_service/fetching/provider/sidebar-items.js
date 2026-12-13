@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["any","query_service"],"struct":["AnyProvider","NoFetching","TrustedQueryServiceProvider"],"trait":["Provider"]};

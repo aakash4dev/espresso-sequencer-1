@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Bucket","Dispersal","VidDisperseError"],"fn":["bucketize","disperse_namespace","disperse_payload","fragments","handle_vid_disperse_request","into_buckets"],"static":["NUM_THREADS"],"struct":["BucketTrace","BuiltDispersal","VidDisperseOutput","VidDisperseRequest","VidDisperser"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["StorageConnectionType"],"macro":["include_dir",["include_migrations",1]],"mod":["postgres","retry","sqlite"],"struct":["Migration","SerializableRetryConfig"]};

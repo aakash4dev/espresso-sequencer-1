@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["CoordinatorState"],"fn":["apply_input","broadcast_event","consensus_event","process_outputs","run_coordinator"],"struct":["ConsensusHandle","Resting"]};

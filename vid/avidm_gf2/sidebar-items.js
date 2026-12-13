@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_EXPANSION","MAX_TOTAL_WEIGHTS"],"mod":["namespaced","nested_bytes","proofs"],"struct":["AvidmGf2Commit","AvidmGf2Param","AvidmGf2Scheme","AvidmGf2Share"],"type":["MerkleCommit","MerkleProof","MerkleTree"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["encode_metrics","escape","healthcheck","missing_line","missing_page","node_link","serve","time_text"],"struct":["AppState","Health","Page"]};

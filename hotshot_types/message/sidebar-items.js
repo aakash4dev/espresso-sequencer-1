@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["EXTERNAL_MESSAGE_VERSION"],"enum":["DaConsensusMessage","DataMessage","GeneralConsensusMessage","MessageKind","SequencingMessage"],"fn":["convert_proposal"],"struct":["Message","Messages","Proposal","UpgradeLock"]};

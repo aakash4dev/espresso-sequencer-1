@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["NetworkError","RequestKind","ResponseMessage"],"struct":["DataRequest"],"trait":["Id","ViewMessage"]};
